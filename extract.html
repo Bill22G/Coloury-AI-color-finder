@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Coloury — Ekstrak warna dari foto. Upload gambar untuk menemukan palet warna dominan.">
+    <title>Ekstrak Foto — Coloury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5291335857181570"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <img src="coloury.png" alt="Logo Coloury" class="logo-img" data-i18n="logo_alt">
+                <span class="logo-text">Coloury</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="search.html" class="nav-link" data-i18n="nav_search">Cari Warna</a>
+                <a href="random.html" class="nav-link" data-i18n="nav_random">Random</a>
+                <a href="palette.html" class="nav-link" data-i18n="nav_palette">Palet</a>
+                <a href="extract.html" class="nav-link active" data-i18n="nav_extract">Ekstrak Foto</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <main class="page-content">
+        <div class="page-header">
+            <span class="page-icon"><svg viewBox="0 0 24 24" class="icon" style="width:36px;height:36px;">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                </svg></span>
+            <h1 class="page-title" data-i18n="page_extract_title">Ekstrak Warna dari Foto</h1>
+            <p class="page-desc" data-i18n="page_extract_desc">Upload foto untuk memindai dan mengekstrak palet warna
+                dominan menggunakan AI.</p>
+        </div>
+
+
+        <section class="content-section">
+            <div class="extract-container glass-card">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <p class="upload-text" data-i18n="upload_text">Seret & lepas foto di sini</p>
+                        <p class="upload-subtext" data-i18n="upload_subtext">atau klik untuk memilih file</p>
+                        <span class="upload-formats">PNG, JPG, JPEG, WEBP</span>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+                </div>
+                <div class="image-preview-container" id="imagePreviewContainer" style="display:none;">
+                    <div class="image-preview-wrapper">
+                        <img id="imagePreview" alt="Preview foto yang diupload">
+                        <canvas id="extractCanvas" style="display:none;"></canvas>
+                    </div>
+                    <button class="btn-remove-image" id="removeImageBtn" title="Hapus foto"><svg viewBox="0 0 24 24"
+                            class="icon">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg></button>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="extractResultSection" style="display:none;">
+            <div class="glass-card">
+                <div class="palette-header">
+                    <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg></span>
+                    <h2 data-i18n="extracted_title">Warna yang Ditemukan</h2>
+                    <p class="section-desc" data-i18n="extracted_desc">7 warna dominan yang diambil dari foto — klik
+                        untuk menyalin</p>
+                </div>
+                <div class="extract-palette-grid" id="extractPaletteGrid"></div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="extractDetailSection" style="display:none;">
+            <div class="preview-container">
+                <div class="main-preview glass-card">
+                    <div class="preview-header">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg></span>
+                        <h2 data-i18n="selected_title">Warna Terpilih</h2>
+                    </div>
+                    <div class="color-swatch-container">
+                        <div class="color-swatch" id="extractSelectedSwatch"></div>
+                    </div>
+                    <div class="color-name-display">
+                        <span id="extractSelectedName">—</span>
+                    </div>
+                    <div class="inline-harmony">
+                        <span class="harmony-label" data-i18n="lbl_harmony">Warna Selaras:</span>
+                        <div class="harmony-strip" id="extractHarmonyStrip"></div>
+                    </div>
+                </div>
+                <div class="codes-panel glass-card">
+                    <div class="codes-header">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg></span>
+                        <h2 data-i18n="codes_title">Kode Warna</h2>
+                    </div>
+                    <div class="codes-grid">
+                        <div class="code-item">
+                            <label>HEX</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="extHexCode">#000000</span>
+                                <button class="btn-copy" data-target="extHexCode" title="Salin"><svg width="16"
+                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>RGB</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="extRgbCode">rgb(0,0,0)</span>
+                                <button class="btn-copy" data-target="extRgbCode" title="Salin"><svg width="16"
+                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>HSL</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="extHslCode">hsl(0,0%,0%)</span>
+                                <button class="btn-copy" data-target="extHslCode" title="Salin"><svg width="16"
+                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>CMYK</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="extCmykCode">cmyk(0%,0%,0%,100%)</span>
+                                <button class="btn-copy" data-target="extCmykCode" title="Salin"><svg width="16"
+                                        height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <p class="footer-update" data-i18n="footer_text"></p>
+        <p class="credit" data-i18n="footer_credit">Created by BillG</p>
+    </footer>
+
+
+    <div class="toast" id="toast">
+        <span class="toast-icon"><svg viewBox="0 0 24 24" class="icon" style="stroke-width:3;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg></span>
+        <span class="toast-message" id="toastMessage">Disalin!</span>
+    </div>
+
+    <script defer src="color-engine.js"></script>
+    <script defer src="extract.js"></script>
+    <script defer src="nav.js"></script>
+</body>
+
+</html>

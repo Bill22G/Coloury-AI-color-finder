@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Coloury — Cari warna dengan AI. Ketik nama, deskripsi, atau suasana dan temukan warna sempurna.">
+    <title>Cari Warna — Coloury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5291335857181570"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <img src="coloury.png" alt="Logo Coloury" class="logo-img" data-i18n="logo_alt">
+                <span class="logo-text">Coloury</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="search.html" class="nav-link active" data-i18n="nav_search">Cari Warna</a>
+                <a href="random.html" class="nav-link" data-i18n="nav_random">Random</a>
+                <a href="palette.html" class="nav-link" data-i18n="nav_palette">Palet</a>
+                <a href="extract.html" class="nav-link" data-i18n="nav_extract">Ekstrak Foto</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <main class="page-content">
+        <div class="page-header">
+            <span class="page-icon scroll-float"><svg viewBox="0 0 24 24" class="icon" style="width:36px;height:36px;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg></span>
+            <h1 class="page-title scroll-float delay-100" data-i18n="page_search_title">Cari Warna</h1>
+            <p class="page-desc scroll-float delay-200" data-i18n="page_search_desc">Ketik nama warna, deskripsi, atau
+                suasana yang kamu inginkan. AI
+                akan menemukan warna
+                yang cocok.</p>
+        </div>
+
+
+        <section class="content-section">
+            <div class="search-container glass-card scroll-float delay-300">
+                <!-- Mode Toggle Tabs -->
+                <div class="search-mode-tabs">
+                    <button class="search-mode-tab active" id="tabNormal" data-mode="normal">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <span data-i18n="mode_normal">Cari Warna</span>
+                    </button>
+                    <button class="search-mode-tab" id="tabAI" data-mode="ai">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span data-i18n="mode_ai">AI Referensi</span>
+                    </button>
+                </div>
+
+                <!-- Normal Search Panel -->
+                <div class="search-panel" id="panelNormal">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="searchInput" class="search-input"
+                            placeholder="Coba 'sunset orange', 'lavender haze', 'tenang'..." autocomplete="off"
+                            data-i18n="search_placeholder">
+                        <button id="searchBtn" class="btn-search" aria-label="Cari warna">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="ai-suggestions" id="aiSuggestions">
+                        <span class="suggestion-label" data-i18n="lbl_try">Coba:</span>
+                        <button class="suggestion-chip" data-query="red" data-i18n="schip_red">merah</button>
+                        <button class="suggestion-chip" data-query="warm" data-i18n="schip_warm">warm</button>
+                        <button class="suggestion-chip" data-query="pastel" data-i18n="schip_pastel">pastel</button>
+                        <button class="suggestion-chip" data-query="dark blue" data-i18n="schip_darkblue">dark
+                            blue</button>
+                        <button class="suggestion-chip" data-query="sunset" data-i18n="schip_sunset">sunset</button>
+                        <button class="suggestion-chip" data-query="romantic"
+                            data-i18n="schip_romantic">romantic</button>
+                        <button class="suggestion-chip" data-query="neon" data-i18n="schip_neon">neon</button>
+                        <button class="suggestion-chip" data-query="ocean" data-i18n="schip_ocean">ocean</button>
+                        <button class="suggestion-chip" data-query="forest" data-i18n="schip_forest">forest</button>
+                    </div>
+                </div>
+
+                <!-- AI Reference Panel -->
+                <div class="search-panel" id="panelAI" style="display:none;">
+                    <p class="ai-ref-desc" data-i18n="ai_ref_desc">Ketik objek atau alam sebagai referensi (laut,
+                        langit, daun, api, dll.) dan AI akan menghasilkan warna yang identik. Gabungkan beberapa
+                        referensi!</p>
+
+                    <div class="search-input-wrapper">
+                        <input type="text" id="aiInput" class="search-input" data-i18n-placeholder="ai_ref_placeholder"
+                            placeholder="Ketik referensi...">
+                    </div>
+                    <div class="ref-suggestions">
+                        <span class="suggestion-label" data-i18n="ai_ref_suggestions">Coba:</span>
+                        <button class="ref-chip" data-ref="sea" data-i18n="chip_sea">🌊 Laut</button>
+                        <button class="ref-chip" data-ref="sky" data-i18n="chip_sky">☁️ Langit</button>
+                        <button class="ref-chip" data-ref="leaf" data-i18n="chip_leaf">🍃 Daun</button>
+                        <button class="ref-chip" data-ref="fire" data-i18n="chip_fire">🔥 Api</button>
+                        <button class="ref-chip" data-ref="flower" data-i18n="chip_flower">🌸 Bunga</button>
+                        <button class="ref-chip" data-ref="sunset" data-i18n="chip_sunset">🌅 Senja</button>
+                        <button class="ref-chip" data-ref="snow" data-i18n="chip_snow">❄️ Salju</button>
+                        <button class="ref-chip" data-ref="forest" data-i18n="chip_forest">🌲 Hutan</button>
+                        <button class="ref-chip" data-ref="galaxy" data-i18n="chip_galaxy">🌌 Galaksi</button>
+                        <button class="ref-chip" data-ref="honey" data-i18n="chip_honey">🍯 Madu</button>
+                        <button class="ref-chip" data-ref="sakura" data-i18n="chip_sakura">🌸 Sakura</button>
+                        <button class="ref-chip" data-ref="aurora" data-i18n="chip_aurora">🌈 Aurora</button>
+                    </div>
+                    <button class="btn-generate" id="btnGenerate" data-i18n="ai_ref_generate">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        Generate Warna
+                    </button>
+                    <div class="ref-results-area" id="refResultsArea" style="display:none;">
+                        <div class="ref-results-header">
+                            <h3 data-i18n="ai_ref_results">Hasil Referensi AI</h3>
+                            <span class="ref-results-count" id="refResultsCount"></span>
+                            <button class="btn-regenerate" id="btnRegenerate" title="Generate ulang">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="23 4 23 10 17 10" />
+                                    <polyline points="1 20 1 14 7 14" />
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="ref-results-grid" id="refResultsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="searchResultsSection" style="display:none;">
+            <div class="glass-card search-results-card">
+                <div class="search-results-header">
+                    <div class="search-results-title">
+                        <span class="section-icon">🎯</span>
+                        <h2 data-i18n="lbl_search_results">Hasil Pencarian</h2>
+                        <span class="results-count" id="resultsCount">0</span>
+                    </div>
+                    <p class="search-results-hint" data-i18n="lbl_search_hint">Klik warna untuk melihat detail · Hover
+                        untuk kode HEX</p>
+                </div>
+                <div class="search-results-grid" id="searchResultsGrid"></div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="previewSection">
+            <div class="preview-container">
+                <div class="main-preview glass-card scroll-float">
+                    <div class="preview-header">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg></span>
+                        <h2 data-i18n="preview_title">Preview Warna</h2>
+                    </div>
+                    <div class="color-swatch-container">
+                        <div class="color-swatch" id="mainColorSwatch">
+                            <span class="swatch-label" id="swatchLabel">Cari warna untuk preview</span>
+                        </div>
+                    </div>
+                    <div class="color-name-display">
+                        <span id="colorNameDisplay">—</span>
+                    </div>
+                    <div class="inline-harmony">
+                        <span class="harmony-label" data-i18n="lbl_harmony">Warna Selaras:</span>
+                        <div class="harmony-strip" id="harmonyStrip"></div>
+                    </div>
+                </div>
+
+                <div class="codes-panel glass-card scroll-float delay-100">
+                    <div class="codes-header">
+                        <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg></span>
+                        <h2 data-i18n="codes_title">Kode Warna</h2>
+                    </div>
+                    <div class="codes-grid">
+                        <div class="code-item">
+                            <label>HEX</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="hexCode">#000000</span>
+                                <button class="btn-copy" data-target="hexCode" title="Salin HEX">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>RGB</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="rgbCode">rgb(0, 0, 0)</span>
+                                <button class="btn-copy" data-target="rgbCode" title="Salin RGB">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>HSL</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="hslCode">hsl(0, 0%, 0%)</span>
+                                <button class="btn-copy" data-target="hslCode" title="Salin HSL">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="code-item">
+                            <label>CMYK</label>
+                            <div class="code-value-row">
+                                <span class="code-value" id="cmykCode">cmyk(0%, 0%, 0%, 100%)</span>
+                                <button class="btn-copy" data-target="cmykCode" title="Salin CMYK">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="adjustmentsSection">
+            <div class="adjustments-container glass-card scroll-float">
+                <div class="adjustments-header">
+                    <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg></span>
+                    <h2 data-i18n="adjust_title">Atur Kecerahan & Kepekatan</h2>
+                </div>
+                <div class="sliders-grid">
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <label for="brightnessSlider" data-i18n="lbl_brightness">Kecerahan (Brightness)</label>
+                            <span class="slider-value" id="brightnessValue">50%</span>
+                        </div>
+                        <input type="range" id="brightnessSlider" class="custom-slider brightness-slider" min="0"
+                            max="100" value="50">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <label for="saturationSlider" data-i18n="lbl_saturation">Kepekatan (Saturation)</label>
+                            <span class="slider-value" id="saturationValue">100%</span>
+                        </div>
+                        <input type="range" id="saturationSlider" class="custom-slider saturation-slider" min="0"
+                            max="100" value="100">
+                    </div>
+                </div>
+                <div class="adjusted-preview">
+                    <div class="adjusted-swatch" id="adjustedSwatch"></div>
+                    <div class="adjusted-codes">
+                        <span id="adjustedHex">#000000</span>
+                        <button class="btn-copy-small" data-copy-adjusted="true" title="Salin warna hasil adjustment">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="paletteSection">
+            <div class="palette-container glass-card scroll-float">
+                <div class="palette-header">
+                    <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                            <path d="M2 12h20"></path>
+                        </svg></span>
+                    <h2 data-i18n="harmony_title">Palet Warna Harmonis</h2>
+                    <p class="section-desc" data-i18n="harmony_desc">7 warna yang cocok dengan warna pilihanmu</p>
+                </div>
+                <div class="palette-grid" id="paletteGrid"></div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <p class="footer-update" data-i18n="footer_text"></p>
+        <p class="credit" data-i18n="footer_credit">Created by BillG</p>
+    </footer>
+
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage">Disalin!</span>
+    </div>
+
+    <script defer src="color-engine.js"></script>
+    <script defer src="search.js"></script>
+    <script defer src="nav.js"></script>
+</body>
+
+</html>

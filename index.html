@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Coloury — Generator & pencari palet warna cerdas. Temukan warna sempurna dengan AI, ekstrak warna dari foto, dan buat palet harmonis.">
+    <title>Coloury — Smart Color Palette Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5291335857181570"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <img src="coloury.png" alt="Logo Coloury" class="logo-img" data-i18n="logo_alt">
+                <span class="logo-text">Coloury</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
+                <a href="search.html" class="nav-link" data-i18n="nav_search">Cari Warna</a>
+                <a href="random.html" class="nav-link" data-i18n="nav_random">Random</a>
+                <a href="palette.html" class="nav-link" data-i18n="nav_palette">Palet</a>
+                <a href="extract.html" class="nav-link" data-i18n="nav_extract">Ekstrak Foto</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge scroll-float">Smart Color Palette Generator</div>
+            <h1 class="hero-title scroll-float delay-100" data-i18n="hero_title">Temukan Warna Sempurna dengan AI</h1>
+            <p class="hero-desc scroll-float delay-200" data-i18n="hero_desc">Eksplorasi jutaan kombinasi warna, cari
+                berdasarkan suasana, atau ekstrak
+                palet dari foto favoritmu.</p>
+            <div class="hero-cta scroll-float delay-200">
+                <a href="search.html" class="btn-hero btn-primary-hero" data-i18n="btn_start">
+                    Mulai Cari Warna
+                </a>
+                <a href="random.html" class="btn-hero btn-secondary-hero" data-i18n="btn_random_hero">
+                    <svg viewBox="0 0 24 24" class="icon" style="stroke-width:2.5;">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                    Warna Random
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="features-section">
+        <div class="features-inner">
+            <h2 class="section-title scroll-float" data-i18n="feat_complete_title">Fitur Lengkap</h2>
+            <div class="features-grid">
+
+                <a href="search.html" class="feature-card glass-card scroll-float delay-100">
+                    <div class="feature-icon-wrap"><svg viewBox="0 0 24 24" class="icon"
+                            style="width:32px;height:32px;">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg></div>
+                    <h3 data-i18n="feat_search_title">Cari Warna AI</h3>
+                    <p data-i18n="feat_search_desc">Ketik nama, deskripsi, atau suasana warna yang kamu inginkan. AI
+                        akan menemukan warna yang paling
+                        cocok.</p>
+                </a>
+
+                <a href="random.html" class="feature-card glass-card scroll-float delay-200">
+                    <div class="feature-icon-wrap"><svg viewBox="0 0 24 24" class="icon"
+                            style="width:32px;height:32px;">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg></div>
+                    <h3 data-i18n="feat_random_title">Random Generator</h3>
+                    <p data-i18n="feat_random_desc">Dapatkan warna random dari 200+ warna dalam database. Temukan
+                        inspirasi warna baru setiap klik.
+                    </p>
+                </a>
+
+                <a href="palette.html" class="feature-card glass-card scroll-float delay-300">
+                    <div class="feature-icon-wrap"><svg viewBox="0 0 24 24" class="icon"
+                            style="width:32px;height:32px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                            <path d="M2 12h20"></path>
+                        </svg></div>
+                    <h3 data-i18n="feat_palette_title">Palet Harmonis</h3>
+                    <p data-i18n="feat_palette_desc">Masukkan warna dan dapatkan 7 warna harmonis termasuk komplementer,
+                        analog, triadik, dan variasi
+                        kecerahan.</p>
+                </a>
+
+                <a href="extract.html" class="feature-card glass-card scroll-float delay-400">
+                    <div class="feature-icon-wrap"><svg viewBox="0 0 24 24" class="icon"
+                            style="width:32px;height:32px;">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                            </path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg></div>
+                    <h3 data-i18n="feat_extract_title">Ekstrak dari Foto</h3>
+                    <p data-i18n="feat_extract_desc">Upload foto dan ekstrak 7 warna dominan secara otomatis menggunakan
+                        algoritma AI k-means
+                        clustering.</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section"
+        style="background: var(--bg-card); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+        <div class="features-inner">
+            <h2 class="section-title scroll-float" data-i18n="feat_advanced_title">Palet Pilihan (Advanced)</h2>
+            <p class="section-desc scroll-float delay-100"
+                style="text-align:center; max-width:600px; margin:0 auto 40px; color:var(--text-secondary);"
+                data-i18n="feat_advanced_desc">Koleksi palet warna profesional yang dikurasi khusus untuk berbagai
+                kebutuhan desain.</p>
+
+            <div id="advancedPalettesContainer" class="advanced-palettes-grid scroll-float delay-200">
+                <!-- Palettes will be rendered here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Existing Showcase Section -->
+    <section class="showcase-section">
+        <div class="showcase-inner">
+            <h2 class="section-title scroll-float" data-i18n="showcase_codes_title">Kode Warna Lengkap</h2>
+            <p class="showcase-desc scroll-float delay-100" data-i18n="showcase_codes_desc">Setiap warna tersedia dalam
+                format HEX, RGB, HSL, dan CMYK —
+                siap disalin dengan
+                satu klik.</p>
+            <div class="showcase-codes scroll-float delay-200">
+                <div class="code-showcase-item">
+                    <span class="code-label">HEX</span>
+                    <span class="code-sample">#8B5CF6</span>
+                </div>
+                <div class="code-showcase-item">
+                    <span class="code-label">RGB</span>
+                    <span class="code-sample">rgb(139, 92, 246)</span>
+                </div>
+                <div class="code-showcase-item">
+                    <span class="code-label">HSL</span>
+                    <span class="code-sample">hsl(263, 90%, 66%)</span>
+                </div>
+                <div class="code-showcase-item">
+                    <span class="code-label">CMYK</span>
+                    <span class="code-sample">cmyk(43%, 63%, 0%, 4%)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <p class="footer-update" data-i18n="footer_text"></p>
+        <p class="credit" data-i18n="footer_credit">Created by BillG</p>
+    </footer>
+
+    <script defer src="nav.js"></script>
+    <script defer src="color-engine.js"></script>
+    <script defer src="onboarding.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof renderAdvancedPalettes === 'function') {
+                renderAdvancedPalettes();
+            }
+        });
+    </script>
+</body>
+
+</html>

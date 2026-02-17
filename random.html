@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coloury — Random color generator. Dapatkan warna acak dan palet harmonisnya.">
+    <title>Random Warna — Coloury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5291335857181570"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <img src="coloury.png" alt="Logo Coloury" class="logo-img" data-i18n="logo_alt">
+                <span class="logo-text">Coloury</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="search.html" class="nav-link" data-i18n="nav_search">Cari Warna</a>
+                <a href="random.html" class="nav-link active" data-i18n="nav_random">Random</a>
+                <a href="palette.html" class="nav-link" data-i18n="nav_palette">Palet</a>
+                <a href="extract.html" class="nav-link" data-i18n="nav_extract">Ekstrak Foto</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <main class="page-content">
+        <div class="page-header">
+            <span class="page-icon"><svg viewBox="0 0 24 24" class="icon" style="width:36px;height:36px;">
+                    <polyline points="16 3 21 3 21 8"></polyline>
+                    <line x1="4" y1="20" x2="21" y2="3"></line>
+                    <polyline points="21 16 21 21 16 21"></polyline>
+                    <line x1="15" y1="15" x2="21" y2="21"></line>
+                    <line x1="4" y1="4" x2="9" y2="9"></line>
+                </svg></span>
+            <h1 class="page-title" data-i18n="page_random_title">Random Warna</h1>
+            <p class="page-desc" data-i18n="page_random_desc">Klik tombol untuk mendapatkan warna acak beserta palet
+                warna yang selaras dengannya.
+            </p>
+        </div>
+
+
+        <section class="content-section">
+            <div class="random-container glass-card">
+                <div class="random-main">
+                    <div class="random-swatch-wrap">
+                        <div class="color-swatch random-swatch" id="randomSwatch">
+                            <span class="swatch-label" id="randomLabel" data-i18n="click_start">Klik tombol untuk
+                                mulai</span>
+                        </div>
+                    </div>
+                    <div class="random-info">
+                        <div class="color-name-display">
+                            <span id="randomColorName">—</span>
+                        </div>
+                        <button id="randomBtn" class="btn-random-large" aria-label="Acak warna"
+                            data-i18n="btn_random_new">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="1" width="22" height="22" rx="4" />
+                                <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+                                <circle cx="16" cy="8" r="1.5" fill="currentColor" />
+                                <circle cx="8" cy="16" r="1.5" fill="currentColor" />
+                                <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                            </svg>
+                            Acak Warna Baru
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="random-codes-strip">
+                    <div class="code-chip" id="rHex" title="Klik untuk salin">#000000</div>
+                    <div class="code-chip" id="rRgb" title="Klik untuk salin">rgb(0,0,0)</div>
+                    <div class="code-chip" id="rHsl" title="Klik untuk salin">hsl(0,0%,0%)</div>
+                </div>
+
+
+                <div class="inline-harmony" style="margin-top:20px;">
+                    <span class="harmony-label" data-i18n="lbl_harmony">Warna Selaras:</span>
+                    <div class="harmony-strip" id="randomHarmonyStrip"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="content-section" id="randomPaletteSection">
+            <div class="palette-container glass-card">
+                <div class="palette-header">
+                    <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                            <path d="M2 12h20"></path>
+                        </svg></span>
+                    <h2 data-i18n="harmony_title">Palet Warna Harmonis</h2>
+                    <p class="section-desc" data-i18n="harmony_desc">7 warna yang cocok dengan warna random-mu</p>
+                </div>
+                <div class="palette-grid" id="randomPaletteGrid"></div>
+            </div>
+        </section>
+
+
+        <section class="content-section">
+            <div class="glass-card">
+                <div class="palette-header">
+                    <span class="section-icon"><svg viewBox="0 0 24 24" class="icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg></span>
+                    <h2 data-i18n="history_title">Riwayat Random</h2>
+                    <p class="section-desc" data-i18n="history_desc">Warna-warna yang sudah kamu acak</p>
+                </div>
+                <div class="history-grid" id="historyGrid">
+                    <p class="empty-state" data-i18n="empty_history">Belum ada riwayat</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <p class="footer-update" data-i18n="footer_text"></p>
+        <p class="credit" data-i18n="footer_credit">Created by BillG</p>
+    </footer>
+
+
+    <div class="toast" id="toast">
+        <span class="toast-icon"><svg viewBox="0 0 24 24" class="icon" style="stroke-width:3;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg></span>
+        <span class="toast-message" id="toastMessage">Disalin!</span>
+    </div>
+
+    <script src="color-engine.js"></script>
+    <script defer src="random.js"></script>
+    <script defer src="nav.js"></script>
+</body>
+
+</html>

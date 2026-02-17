@@ -1,0 +1,10 @@
+{
+  "name": "coloury",
+  "version": "1.0.0",
+  "description": "A vibrant color tool for creators.",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {}
+}
