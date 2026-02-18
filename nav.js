@@ -16,6 +16,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (links.classList.contains('open') &&
+                !links.contains(e.target) &&
+                !toggle.contains(e.target)) {
+                links.classList.remove('open');
+                toggle.classList.remove('open');
+            }
+        });
+
         const langToggle = document.createElement('button');
         langToggle.className = 'lang-toggle';
         langToggle.innerHTML = '<span class="lang-opt" data-lang="id">ID</span> | <span class="lang-opt" data-lang="en">EN</span>';
@@ -435,6 +445,31 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('.scroll-float').forEach(el => {
-    observer.observe(el);
+function observeElements(root = document) {
+    root.querySelectorAll('.scroll-float').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+// Initial observation
+observeElements();
+
+// Watch for new elements
+const mutationObserver = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === 1) { // Element node
+                if (node.classList && node.classList.contains('scroll-float')) {
+                    observer.observe(node);
+                }
+                // Also check children
+                node.querySelectorAll('.scroll-float').forEach(el => observer.observe(el));
+            }
+        });
+    });
+});
+
+mutationObserver.observe(document.body, {
+    childList: true,
+    subtree: true
 });
